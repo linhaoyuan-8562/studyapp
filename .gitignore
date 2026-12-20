@@ -7,3 +7,7 @@ local.properties
 *.pdf
 .env*
 node_modules/
+*.p12
+*.pem
+*.zip
+*.idsig
