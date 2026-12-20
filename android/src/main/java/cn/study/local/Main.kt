@@ -5,6 +5,7 @@ import android.webkit.*
 import android.security.keystore.*
 import android.util.Base64
 import androidx.activity.ComponentActivity
+import androidx.core.graphics.toColorInt
 import androidx.activity.compose.*
 import androidx.activity.result.contract.ActivityResultContracts.*
 import androidx.compose.foundation.*
@@ -131,7 +132,7 @@ class Main: ComponentActivity() {
             val id=p.getInt("id")
             when(p.getString("op")){
                 "theme" -> runOnUiThread {
-                    fun color(k:String)=Color(android.graphics.Color.parseColor(p.getString(k)))
+                    fun color(k:String)=Color(p.getString(k).toColorInt())
                     high=p.getBoolean("high") && Build.VERSION.SDK_INT>=33 && web.isHardwareAccelerated
                     title=p.getString("title")
                     bg=color("bg");fg=color("fg");tint=color("tint")
@@ -161,7 +162,8 @@ class Main: ComponentActivity() {
             settings.domStorageEnabled=true
             settings.allowFileAccess=false
             settings.allowContentAccess=false
-            settings.blockNetworkLoads=true
+            settings.javaScriptCanOpenWindowsAutomatically=false
+            settings.setSupportMultipleWindows(false)
             addJavascriptInterface(Bridge(),"Study")
             webChromeClient=WebChromeClient()
             webViewClient=object:WebViewClient(){
@@ -185,7 +187,7 @@ class Main: ComponentActivity() {
             loadUrl(SITE+"index.html")
         }
         setContent {
-            BackHandler { js("window.backPage?.()") }
+            BackHandler { web.evaluateJavascript("window.backPage?.()") { if (it == "false") moveTaskToBack(true) } }
             Column(Modifier.fillMaxSize().background(bg).safeDrawingPadding()){
                 Box(Modifier.fillMaxWidth().height(54.dp)){
                     val backdrop=rememberLayerBackdrop()

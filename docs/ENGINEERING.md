@@ -424,7 +424,7 @@ STATUS.md 保持简短，记录日期、当前阶段、任务及对应 PRD ID、
 
 ## 15. 参考与依据
 
-- 用户提供的《[十五课笔记合订本.pdf](本地原件，未随仓库分发)》，已核对目录和 PDF 总页数，逐页知识范围清单留待实际内容生产阶段。
+- 用户提供的《十五课笔记合订本.pdf》，已核对目录和 PDF 总页数，逐页知识范围清单留待实际内容生产阶段。
 - [Kyant0/AndroidLiquidGlass 源码](https://github.com/Kyant0/AndroidLiquidGlass) 及 [Backdrop 文档](https://kyant.gitbook.io/backdrop)，高画质技术基准、组件库及平台能力参考。
 - [Backdrop effects](https://kyant.gitbook.io/backdrop/api/backdrop-effects)，模糊和折射效果的 API/顺序和 Android 版本约束。
 - [SQLDelight 文档](https://sqldelight.github.io/sqldelight/)，本地 SQLite 多平台接口候选。
